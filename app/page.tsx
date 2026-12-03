@@ -7,7 +7,7 @@ import Reviews from "@/components/home/Reviews";
 import SpotlightBanner from "@/components/home/SpotlightBanner";
 import { getFeaturedProducts, getProducts } from "@/lib/products";
 import { PRODUCT_CATEGORIES } from "@/lib/categories";
-import { DELIVERY_AREAS } from "@/lib/business";
+import { DELIVERY_AREAS, STORE_ADDRESS } from "@/lib/business";
 import { STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import type { Product } from "@/types";
 
@@ -26,7 +26,13 @@ const STORE_JSON_LD = {
   image: "https://leafy-interior.vercel.app/images/image.jpg",
   logo: "https://leafy-interior.vercel.app/images/logo.png",
   telephone: `+${STORE_WHATSAPP_NUMBER}`,
-  address: { "@type": "PostalAddress", addressLocality: "Accra", addressCountry: "GH" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${STORE_ADDRESS.street} (Digital Address ${STORE_ADDRESS.digitalAddress})`,
+    addressLocality: STORE_ADDRESS.city,
+    addressRegion: STORE_ADDRESS.region,
+    addressCountry: "GH",
+  },
   areaServed: ["Accra", ...DELIVERY_AREAS],
   sameAs: ["https://instagram.com/leafyinteriorgh"],
 };

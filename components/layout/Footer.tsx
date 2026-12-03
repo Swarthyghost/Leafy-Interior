@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import PaymentBadges from "./PaymentBadges";
+import { STORE_ADDRESS, STORE_PHONE } from "@/lib/business";
 import { PRODUCT_CATEGORIES } from "@/lib/categories";
 import { STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
@@ -50,6 +51,22 @@ export default function Footer() {
             <p className="text-sub text-[13.5px] max-w-[32ch] mb-4">
               Faux plants, flower pots and figurine decor for homes and offices across Accra.
             </p>
+            <address className="not-italic text-sub text-[13px] leading-relaxed max-w-[38ch] space-y-1.5 mb-5">
+              <p>
+                {STORE_ADDRESS.street}, {STORE_ADDRESS.city}, {STORE_ADDRESS.district},{" "}
+                {STORE_ADDRESS.region}, {STORE_ADDRESS.country}
+              </p>
+              <p>
+                <span className="text-text font-semibold">Digital Address:</span>{" "}
+                {STORE_ADDRESS.digitalAddress}
+              </p>
+              <p>
+                <span className="text-text font-semibold">Phone:</span>{" "}
+                <a href={STORE_PHONE.href} className="hover:text-lime transition-colors">
+                  {STORE_PHONE.display}
+                </a>
+              </p>
+            </address>
             <div className="flex gap-3">
               {SOCIAL_LINKS.map((s) => (
                 <a
