@@ -14,6 +14,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  verification: { google: "KGUOce-orqaUIzjCsXDIl35PXi5yqKGrtePnBANRQVo" },
   title: "Leafy Interior Ghana | Faux Plants, Pots & Figurines",
   description:
     "Faux plants, flower pots and figurine decor that make every room in Accra feel fresh, styled and alive.",
