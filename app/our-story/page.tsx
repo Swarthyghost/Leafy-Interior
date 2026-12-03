@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import StaticPage from "@/components/ui/StaticPage";
+
+export const metadata: Metadata = {
+  title: "Our Story | Faux Plants & Home Décor in Ghana",
+  description:
+    "How Leafy Interior brings artificial plants, flower pots and figurine décor to homes and offices in Ghana.",
+  alternates: { canonical: "/our-story" },
+};
 
 export default function OurStoryPage() {
   return (

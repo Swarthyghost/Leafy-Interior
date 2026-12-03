@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import ProductCard from "@/components/product/ProductCard";
 import FadeIn from "@/components/ui/FadeIn";
@@ -17,10 +18,42 @@ function isProductCategory(value: string): value is ProductCategory {
   return PRODUCT_CATEGORIES.some((c) => c.id === value);
 }
 
+const SHOP_SEO: Record<ProductCategory | "all", { heading: string; intro: string }> = {
+  all: {
+    heading: "Artificial Plants, Flower Pots & Home Décor",
+    intro: "Shop faux plants, decorative flower pots, figurines and ornaments with delivery across Accra.",
+  },
+  flowers: {
+    heading: "Artificial Plants in Accra",
+    intro: "Lifelike faux plants for homes and offices in Ghana, with no watering or sunlight needed.",
+  },
+  pots: {
+    heading: "Decorative Flower Pots in Accra",
+    intro: "Stylish flower pots and plant pots for artificial or real plants, indoors and outdoors.",
+  },
+  figurines: {
+    heading: "Figurines & Ornaments in Accra",
+    intro: "Decorative figurines, ornaments and miniature sculptures for shelves, desks and living rooms.",
+  },
+};
+
+function parseCategory(value: string | string[] | undefined): ProductCategory | undefined {
+  return typeof value === "string" && isProductCategory(value) ? value : undefined;
+}
+
+export async function generateMetadata({ searchParams }: PageProps<"/shop">): Promise<Metadata> {
+  const category = parseCategory((await searchParams).type);
+  const seo = SHOP_SEO[category ?? "all"];
+  return {
+    title: `${seo.heading} | Leafy Interior`,
+    description: seo.intro,
+    alternates: { canonical: category ? `/shop?type=${category}` : "/shop" },
+  };
+}
+
 export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
-  const params = await searchParams;
-  const typeParam = typeof params.type === "string" ? params.type : undefined;
-  const activeCategory = typeParam && isProductCategory(typeParam) ? typeParam : undefined;
+  const activeCategory = parseCategory((await searchParams).type);
+  const seo = SHOP_SEO[activeCategory ?? "all"];
 
   const products = await safeLoad<Product[]>(getProducts, []);
 
@@ -32,7 +65,8 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
     <section className="py-16">
       <div className="max-w-[1200px] mx-auto w-full px-6 md:px-10">
         <FadeIn className="section-title text-center mb-10">
-          <h2 className="text-[30px] font-extrabold">Shop</h2>
+          <h1 className="text-[26px] md:text-[30px] font-extrabold">{seo.heading}</h1>
+          <p className="text-sub text-sm mt-5 max-w-[56ch] mx-auto">{seo.intro}</p>
         </FadeIn>
 
         <div className="flex flex-wrap justify-center gap-3 mb-10">

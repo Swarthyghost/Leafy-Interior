@@ -1,15 +1,40 @@
+import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
+import AboutLeafy from "@/components/home/AboutLeafy";
 import TrendyPicks from "@/components/home/TrendyPicks";
 import TopSelling from "@/components/home/TopSelling";
 import Reviews from "@/components/home/Reviews";
 import SpotlightBanner from "@/components/home/SpotlightBanner";
 import { getFeaturedProducts, getProducts } from "@/lib/products";
 import { PRODUCT_CATEGORIES } from "@/lib/categories";
+import { DELIVERY_AREAS } from "@/lib/business";
+import { STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import type { Product } from "@/types";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Products change via /admin at any time, so this page must always fetch
 // fresh from Firestore rather than being statically cached at build time.
 export const dynamic = "force-dynamic";
+
+const STORE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Store",
+  name: "Leafy Interior Ghana",
+  alternateName: "Leafy Interior Gh",
+  url: "https://leafy-interior.vercel.app",
+  image: "https://leafy-interior.vercel.app/images/image.jpg",
+  telephone: `+${STORE_WHATSAPP_NUMBER}`,
+  address: { "@type": "PostalAddress", addressLocality: "Accra", addressCountry: "GH" },
+  areaServed: ["Accra", ...DELIVERY_AREAS],
+  sameAs: ["https://instagram.com/leafyinteriorgh"],
+};
+
+const PANEL_COPY: Record<Product["category"], string> = {
+  flowers: "Lifelike artificial plant for home and office décor, with no watering needed.",
+  pots: "Decorative flower pot to style artificial or real plants.",
+  figurines: "Decorative ornament for shelves, desks and living rooms.",
+};
 
 async function safeLoad<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
   try {
@@ -47,17 +72,20 @@ export default async function Home() {
 
   const trendyPanels = products.slice(0, 2).map((product) => ({
     product,
-    description: product.allowsPotAddon
-      ? "Pick any plant, then choose a pot colour — price adjusts as you go."
-      : "Matte, glazed and terracotta finishes — sold solo or as a pairing.",
+    description: PANEL_COPY[product.category],
   }));
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STORE_JSON_LD).replace(/</g, "\\u003c") }}
+      />
       <Hero spotlightProduct={spotlightProduct} />
       <TrendyPicks panels={trendyPanels} />
       <TopSelling products={topSelling} />
       <SpotlightBanner />
+      <AboutLeafy />
       <Reviews />
     </>
   );

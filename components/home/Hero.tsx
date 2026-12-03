@@ -12,12 +12,17 @@ export default function Hero({ spotlightProduct }: { spotlightProduct: Product |
 
       <section className="relative z-10 pt-[124px] md:pt-[140px] pb-8">
         <div className="max-w-[1200px] mx-auto w-full px-6 md:px-10 relative">
-          <h1 className="text-[clamp(38px,6vw,72px)] font-extrabold leading-[1.05] max-w-[9ch]">
-            Style Naturally, Zero Upkeep
+          <h1>
+            <span className="block text-lime text-[11px] md:text-[13px] font-bold uppercase tracking-[0.18em] leading-relaxed mb-4 max-w-[34ch] md:max-w-none">
+              Artificial Plants, Flower Pots &amp; Home Décor in Accra
+            </span>
+            <span className="block text-[clamp(38px,6vw,72px)] font-extrabold leading-[1.05] max-w-[9ch]">
+              Style Naturally, Zero Upkeep
+            </span>
           </h1>
-          <p className="text-sub max-w-[36ch] mt-4 mb-7 text-[14.5px]">
-            Faux plants, flower pots and figurine decor that make every room in Accra feel fresh,
-            styled and alive.
+          <p className="text-sub max-w-[42ch] mt-4 mb-7 text-[14.5px]">
+            Shop premium artificial plants, decorative flower pots, figurines and ornaments for homes
+            and offices in Ghana, with delivery across Accra.
           </p>
           <div className="flex items-center gap-5">
             <Link href="/shop" className="bg-text text-bg px-[26px] py-3.5 rounded-full font-bold text-sm">

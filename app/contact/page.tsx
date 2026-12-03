@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import StaticPage from "@/components/ui/StaticPage";
 import { STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
+
+export const metadata: Metadata = {
+  title: "Contact Leafy Interior Ghana | Order on WhatsApp",
+  description:
+    "Contact Leafy Interior in Accra to order artificial plants, flower pots, figurines and ornaments on WhatsApp.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (
@@ -19,8 +27,8 @@ export default function ContactPage() {
         </p>
         <p>
           <span className="text-sub">Email:</span>{" "}
-          <a href="mailto:hello@leafyinterior.com" className="text-lime hover:underline">
-            hello@leafyinterior.com
+          <a href="mailto:therahgrouphq@gmail.com" className="text-lime hover:underline">
+            therahgrouphq@gmail.com
           </a>
         </p>
         <p>

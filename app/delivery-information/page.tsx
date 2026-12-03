@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import StaticPage from "@/components/ui/StaticPage";
+
+export const metadata: Metadata = {
+  title: "Delivery in Accra & Ghana | Leafy Interior",
+  description:
+    "Delivery times and fees for artificial plants, flower pots and décor in Accra and across Ghana.",
+  alternates: { canonical: "/delivery-information" },
+};
 
 export default function DeliveryInformationPage() {
   return (

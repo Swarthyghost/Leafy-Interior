@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import PaymentBadges from "./PaymentBadges";
 import { PRODUCT_CATEGORIES } from "@/lib/categories";
 import { STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
@@ -91,6 +92,8 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+
+        <PaymentBadges />
 
         <div className="flex flex-col sm:flex-row justify-between gap-2 pt-6 border-t border-line text-[12.5px] text-[#828C74]">
           <span>Leafy Interior © {new Date().getFullYear()} All rights reserved</span>

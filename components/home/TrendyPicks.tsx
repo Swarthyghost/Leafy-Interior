@@ -69,7 +69,10 @@ export default function TrendyPicks({ panels }: { panels: { product: Product; de
   return (
     <div id="trendy" className="relative z-10">
       <FadeIn>
-        <h2 className="text-center text-[32px] font-extrabold my-10">Our Trendy Picks</h2>
+        <div className="text-center my-10 px-6">
+          <h2 className="text-[32px] font-extrabold mb-2">Our Trendy Picks</h2>
+          <p className="text-sub text-sm">Popular artificial plants and decorative flower pots in Ghana</p>
+        </div>
       </FadeIn>
       <div className="max-w-[1200px] mx-auto w-full px-6 md:px-10">
         {panels.length === 1 ? (

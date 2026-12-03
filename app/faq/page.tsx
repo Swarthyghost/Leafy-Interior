@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import StaticPage from "@/components/ui/StaticPage";
 
 const FAQS = [
@@ -22,6 +23,13 @@ const FAQS = [
     a: "We currently confirm orders and payment details directly over WhatsApp — Mobile Money and cash on delivery are both supported.",
   },
 ];
+
+export const metadata: Metadata = {
+  title: "FAQ: Artificial Plants & Delivery | Leafy Interior Ghana",
+  description:
+    "Answers about our artificial plants, flower pots, ordering on WhatsApp, payment and delivery in Ghana.",
+  alternates: { canonical: "/faq" },
+};
 
 export default function FAQPage() {
   return (

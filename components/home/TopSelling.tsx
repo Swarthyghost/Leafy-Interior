@@ -9,6 +9,7 @@ export default function TopSelling({ products }: { products: Product[] }) {
       <div className="max-w-[1200px] mx-auto w-full px-6 md:px-10">
         <FadeIn className="section-title text-center mb-12">
           <h2 className="text-[30px] font-extrabold">Our Top Selling</h2>
+          <p className="text-sub text-sm mt-5">Best-selling faux plants, plant pots and ornaments in Accra</p>
         </FadeIn>
 
         {products.length === 0 ? (

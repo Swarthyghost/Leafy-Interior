@@ -13,16 +13,19 @@ const manrope = Manrope({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const TITLE = "Artificial Plants, Pots & Home Décor in Accra | Leafy Interior";
+const DESCRIPTION =
+  "Shop artificial plants, flower pots, figurines & home décor in Ghana. Order via WhatsApp, no card needed. Delivery in East Legon, Spintex, Tema & Accra.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://leafy-interior.vercel.app"),
   verification: { google: "KGUOce-orqaUIzjCsXDIl35PXi5yqKGrtePnBANRQVo" },
-  title: "Leafy Interior Ghana | Faux Plants, Pots & Figurines",
-  description:
-    "Faux plants, flower pots and figurine decor that make every room in Accra feel fresh, styled and alive.",
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
-    title: "Leafy Interior Ghana | Faux Plants, Pots & Figurines",
-    description:
-      "Faux plants, flower pots and figurine decor that make every room in Accra feel fresh, styled and alive.",
-    url: "https://leafy-interior.vercel.app", // Adjust as per real domain
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
     siteName: "Leafy Interior Ghana",
     locale: "en_GH",
     type: "website",

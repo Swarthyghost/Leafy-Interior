@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import StaticPage from "@/components/ui/StaticPage";
+
+export const metadata: Metadata = {
+  title: "Return Policy | Leafy Interior Ghana",
+  description:
+    "How returns, replacements and refunds work for Leafy Interior plants, pots and décor.",
+  alternates: { canonical: "/return-policy" },
+};
 
 export default function ReturnPolicyPage() {
   return (

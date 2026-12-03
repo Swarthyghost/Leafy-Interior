@@ -23,10 +23,11 @@ export async function generateMetadata(
   return {
     title: `${product.name} | Leafy Interior Ghana`,
     description: plainDescription,
+    alternates: { canonical: `/product/${slug}` },
     openGraph: {
       title: product.name,
       description: plainDescription,
-      url: `https://leafyinteriorghana.com/product/${slug}`,
+      url: `/product/${slug}`,
       images: [
         {
           url: product.images[0] || "",

@@ -44,15 +44,15 @@ export default function SpotlightBanner() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <motion.h3
+          <motion.h2
             className="text-2xl md:text-[28px] font-extrabold mb-4 max-w-[14ch]"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
-            Finish Every Room With Pots &amp; Figurines
-          </motion.h3>
+            Flower Pots &amp; Figurines for Every Room
+          </motion.h2>
           <motion.p
             className="text-sub text-sm mb-6 max-w-[36ch]"
             initial={{ opacity: 0, y: 16 }}
@@ -60,8 +60,8 @@ export default function SpotlightBanner() {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            Twelve pot colours, three sizes, and a growing figurine collection for home and office
-            shelves.
+            Decorative flower pots, figurines and ornaments to style your living room, office desk
+            and shelves.
           </motion.p>
           <motion.div
             className="flex items-center gap-6"
