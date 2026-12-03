@@ -24,6 +24,7 @@ const STORE_JSON_LD = {
   alternateName: "Leafy Interior Gh",
   url: "https://leafy-interior.vercel.app",
   image: "https://leafy-interior.vercel.app/images/image.jpg",
+  logo: "https://leafy-interior.vercel.app/images/logo.png",
   telephone: `+${STORE_WHATSAPP_NUMBER}`,
   address: { "@type": "PostalAddress", addressLocality: "Accra", addressCountry: "GH" },
   areaServed: ["Accra", ...DELIVERY_AREAS],
