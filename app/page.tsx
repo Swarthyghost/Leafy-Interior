@@ -4,6 +4,7 @@ import AboutLeafy from "@/components/home/AboutLeafy";
 import FeaturedItem from "@/components/home/FeaturedItem";
 import BrowseCategories from "@/components/home/BrowseCategories";
 import ProductsGrid from "@/components/home/ProductsGrid";
+import TopSelling from "@/components/home/TopSelling";
 import Reviews from "@/components/home/Reviews";
 import SpotlightBanner from "@/components/home/SpotlightBanner";
 import { getFeaturedProducts, getProducts } from "@/lib/products";
@@ -47,9 +48,8 @@ async function safeLoad<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
 }
 
 /**
- * One representative product per category, used for the hero's Bestseller card and
- * the category thumbnails. An admin's "Show in Top Selling" pick wins for that
- * category; otherwise fall back to featured, then in-stock.
+ * One representative product per category — an admin's "Show in Top Selling"
+ * pick wins for that category; otherwise fall back to featured, then in-stock.
  */
 function highlightPerCategory(products: Product[]): Product[] {
   return PRODUCT_CATEGORIES.map(({ id }) => {
@@ -94,6 +94,7 @@ export default async function Home() {
       <FeaturedItem product={featuredItem} />
       <BrowseCategories thumbnails={categoryThumbnails} />
       <ProductsGrid products={products} />
+      <TopSelling products={topSelling} />
       <SpotlightBanner />
       <AboutLeafy />
       <Reviews />
