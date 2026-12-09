@@ -1,8 +1,6 @@
 import Link from "next/link";
 import FadeIn from "@/components/ui/FadeIn";
-import { DELIVERY_AREAS } from "@/lib/business";
 import { categoryLabel } from "@/lib/categories";
-import { STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import type { ProductCategory } from "@/types";
 
 const COLLECTIONS: { id: ProductCategory; pieces: string }[] = [
@@ -23,7 +21,7 @@ const COLLECTIONS: { id: ProductCategory; pieces: string }[] = [
 
 export default function AboutLeafy() {
   return (
-    <section aria-labelledby="about-heading" className="border-t border-line pt-20 md:pt-[110px]">
+    <section aria-labelledby="about-heading" className="border-t border-line py-20 md:py-[110px]">
       <div className="max-w-[1200px] mx-auto w-full px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-[5fr_6fr] gap-12 lg:gap-24">
           <FadeIn className="lg:sticky lg:top-32 self-start">
@@ -84,34 +82,6 @@ export default function AboutLeafy() {
             </ul>
           </div>
         </div>
-
-        <FadeIn className="glass mt-16 md:mt-24 p-7 md:p-12 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:items-end">
-          <div>
-            <h3 className="text-xl md:text-2xl font-extrabold mb-3">
-              Delivery available across Accra
-            </h3>
-            <p className="text-sub text-[14px] mb-6 max-w-[56ch]">
-              Browse and order conveniently via WhatsApp, with no card details required. We deliver
-              to areas including:
-            </p>
-            <ul className="flex flex-wrap gap-2">
-              {DELIVERY_AREAS.map((area) => (
-                <li key={area} className="px-4 py-2 rounded-full border border-glass-border text-[13px]">
-                  {area}
-                </li>
-              ))}
-              <li className="px-1 py-2 text-[13px] text-sub">and surrounding areas</li>
-            </ul>
-          </div>
-          <a
-            href={`https://wa.me/${STORE_WHATSAPP_NUMBER}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-center bg-text text-bg px-7 py-3.5 rounded-full font-bold text-sm hover:bg-lime transition-colors"
-          >
-            Order on WhatsApp
-          </a>
-        </FadeIn>
       </div>
     </section>
   );
