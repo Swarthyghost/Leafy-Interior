@@ -16,11 +16,11 @@ const FAQS = [
   },
   {
     q: "Can I pair a plant with a specific pot?",
-    a: "Yes — on any plant that supports it, you'll see an 'Add a pot?' option on the product page where you can pick a colour and size before adding to cart.",
+    a: "Yes. On plants that support it, you'll see an 'Add a flower pot?' option on the product page and in your cart. Choose any pot from our Pots collection and its price is added to your order automatically.",
   },
   {
     q: "What payment methods do you accept?",
-    a: "We currently confirm orders and payment details directly over WhatsApp — Mobile Money and cash on delivery are both supported.",
+    a: "You can pay with MTN MoMo, AT Money, card (through Paystack) or bank transfer. Once you send your order on WhatsApp, our team confirms it and shares the payment details with you. We also accept payment on delivery, by Mobile Money only. We do not accept cash on delivery.",
   },
 ];
 
