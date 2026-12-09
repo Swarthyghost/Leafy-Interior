@@ -10,6 +10,7 @@ import {
   addDoc,
   updateDoc,
   deleteDoc,
+  writeBatch,
 } from "firebase/firestore";
 import { db } from "./firebase";
 import type { Product, ProductCategory } from "@/types";
@@ -60,7 +61,25 @@ export async function createProduct(data: Omit<Product, "id">): Promise<string> 
 }
 
 export async function updateProduct(id: string, data: Partial<Product>): Promise<void> {
-  await updateDoc(doc(db, PRODUCTS, id), stripUndefined(data));
+  // "featured" is only ever changed through setFeaturedProduct, so a form that was
+  // open before the featured item changed can't bring an old one back.
+  const rest = { ...data };
+  delete rest.featured;
+  await updateDoc(doc(db, PRODUCTS, id), stripUndefined(rest));
+}
+
+/**
+ * Makes `id` the one featured product, un-featuring whichever product held the
+ * spot before. Pass null to leave nothing featured.
+ */
+export async function setFeaturedProduct(id: string | null): Promise<void> {
+  const current = await getDocs(query(collection(db, PRODUCTS), where("featured", "==", true)));
+  const batch = writeBatch(db);
+  current.docs.forEach((d) => {
+    if (d.id !== id) batch.update(d.ref, { featured: false });
+  });
+  if (id) batch.update(doc(db, PRODUCTS, id), { featured: true });
+  await batch.commit();
 }
 
 export async function deleteProduct(id: string): Promise<void> {

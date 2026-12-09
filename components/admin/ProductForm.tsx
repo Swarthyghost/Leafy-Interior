@@ -154,15 +154,6 @@ export default function ProductForm({ product }: { product?: Product }) {
           <label className="flex items-center gap-2 text-sm cursor-pointer">
             <input
               type="checkbox"
-              checked={form.featured}
-              onChange={(e) => setForm({ ...form, featured: e.target.checked })}
-              className="w-4 h-4 accent-lime"
-            />
-            Featured
-          </label>
-          <label className="flex items-center gap-2 text-sm cursor-pointer">
-            <input
-              type="checkbox"
               checked={form.inStock}
               onChange={(e) => setForm({ ...form, inStock: e.target.checked })}
               className="w-4 h-4 accent-lime"

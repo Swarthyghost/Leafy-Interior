@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import AboutLeafy from "@/components/home/AboutLeafy";
-import TrendyPicks from "@/components/home/TrendyPicks";
+import FeaturedItem from "@/components/home/FeaturedItem";
+import BrowseCategories from "@/components/home/BrowseCategories";
+import ProductsGrid from "@/components/home/ProductsGrid";
 import TopSelling from "@/components/home/TopSelling";
 import Reviews from "@/components/home/Reviews";
 import SpotlightBanner from "@/components/home/SpotlightBanner";
@@ -37,12 +39,6 @@ const STORE_JSON_LD = {
   sameAs: ["https://instagram.com/leafyinteriorgh"],
 };
 
-const PANEL_COPY: Record<Product["category"], string> = {
-  flowers: "Lifelike artificial plant for home and office décor, with no watering needed.",
-  pots: "Decorative flower pot to style artificial or real plants.",
-  figurines: "Decorative ornament for shelves, desks and living rooms.",
-};
-
 async function safeLoad<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
   try {
     return await fn();
@@ -74,13 +70,19 @@ export default async function Home() {
     safeLoad<Product[]>(getFeaturedProducts, []),
   ]);
 
-  const spotlightProduct = featured[0] ?? products[0] ?? null;
+  // Exactly one product holds the Featured spot (set from the admin product list).
+  const featuredItem = featured[0] ?? null;
   const topSelling = highlightPerCategory(products);
 
-  const trendyPanels = products.slice(0, 2).map((product) => ({
-    product,
-    description: PANEL_COPY[product.category],
-  }));
+  // The hero card shouldn't repeat the featured product shown right below it.
+  const spotlightProduct =
+    topSelling.find((p) => p.id !== featuredItem?.id) ??
+    products.find((p) => p.id !== featuredItem?.id) ??
+    null;
+
+  const categoryThumbnails = Object.fromEntries(
+    topSelling.map((p) => [p.category, p.images[0]]),
+  );
 
   return (
     <>
@@ -89,7 +91,9 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STORE_JSON_LD).replace(/</g, "\\u003c") }}
       />
       <Hero spotlightProduct={spotlightProduct} />
-      <TrendyPicks panels={trendyPanels} />
+      <FeaturedItem product={featuredItem} />
+      <BrowseCategories thumbnails={categoryThumbnails} />
+      <ProductsGrid products={products} />
       <TopSelling products={topSelling} />
       <SpotlightBanner />
       <AboutLeafy />
