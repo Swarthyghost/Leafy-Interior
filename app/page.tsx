@@ -7,7 +7,7 @@ import Reviews from "@/components/home/Reviews";
 import SpotlightBanner from "@/components/home/SpotlightBanner";
 import { getFeaturedProducts, getProducts } from "@/lib/products";
 import { PRODUCT_CATEGORIES } from "@/lib/categories";
-import { DELIVERY_AREAS, STORE_ADDRESS } from "@/lib/business";
+import { DELIVERY_AREAS, SITE_URL, STORE_ADDRESS } from "@/lib/business";
 import { STORE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import type { Product } from "@/types";
 
@@ -22,9 +22,9 @@ const STORE_JSON_LD = {
   "@type": "Store",
   name: "Leafy Interior Ghana",
   alternateName: "Leafy Interior Gh",
-  url: "https://leafy-interior.vercel.app",
-  image: "https://leafy-interior.vercel.app/images/image.jpg",
-  logo: "https://leafy-interior.vercel.app/images/logo.png",
+  url: SITE_URL,
+  image: `${SITE_URL}/images/image.jpg`,
+  logo: `${SITE_URL}/images/logo.png`,
   telephone: `+${STORE_WHATSAPP_NUMBER}`,
   address: {
     "@type": "PostalAddress",

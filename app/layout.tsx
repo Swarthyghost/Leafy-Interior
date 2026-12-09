@@ -6,6 +6,7 @@ import NavSpacer from "@/components/layout/NavSpacer";
 import Footer from "@/components/layout/Footer";
 import CartDrawer from "@/components/cart/CartDrawer";
 import FlyToCartLayer from "@/components/cart/FlyToCartLayer";
+import { SITE_URL } from "@/lib/business";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -18,8 +19,11 @@ const DESCRIPTION =
   "Shop artificial plants, flower pots, figurines & home décor in Ghana. Order via WhatsApp, no card needed. Delivery in East Legon, Spintex, Tema & Accra.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://leafy-interior.vercel.app"),
-  verification: { google: "KGUOce-orqaUIzjCsXDIl35PXi5yqKGrtePnBANRQVo" },
+  metadataBase: new URL(SITE_URL),
+  // One token per Search Console property: the old vercel.app one and www.leafyinterior.com.
+  verification: {
+    google: ["KGUOce-orqaUIzjCsXDIl35PXi5yqKGrtePnBANRQVo", "ODYAEGUoyyeROqtevsz9KJAOjQAXjye2rVi6QnFnelg"],
+  },
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {

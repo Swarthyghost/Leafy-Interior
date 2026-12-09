@@ -1,3 +1,6 @@
+// Public address of the site (the apex domain redirects to www on Vercel).
+export const SITE_URL = "https://www.leafyinterior.com";
+
 export const DELIVERY_AREAS = ["East Legon", "Adenta", "Spintex", "Osu", "Tema", "Madina"];
 
 export const STORE_ADDRESS = {
