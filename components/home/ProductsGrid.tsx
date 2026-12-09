@@ -1,18 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import type { Product, ProductCategory } from "@/types";
 import { PRODUCT_CATEGORIES, categoryLabel } from "@/lib/categories";
 import ProductCard from "@/components/product/ProductCard";
 
-const LIMIT = 8;
-
 export default function ProductsGrid({ products }: { products: Product[] }) {
   const [active, setActive] = useState<ProductCategory | "all">("all");
 
   const filtered = active === "all" ? products : products.filter((p) => p.category === active);
-  const shown = filtered.slice(0, LIMIT);
 
   const chip = (selected: boolean) =>
     `px-5 py-2 rounded-full text-sm border whitespace-nowrap transition-colors ${
@@ -53,24 +49,13 @@ export default function ProductsGrid({ products }: { products: Product[] }) {
           </div>
         </div>
 
-        {shown.length === 0 ? (
+        {filtered.length === 0 ? (
           <p className="text-center text-sub text-sm py-10">No products in this category yet.</p>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
-            {shown.map((product) => (
+            {filtered.map((product) => (
               <ProductCard key={product.id} product={product} subtitle={categoryLabel(product.category)} />
             ))}
-          </div>
-        )}
-
-        {filtered.length > LIMIT && (
-          <div className="text-center mt-10">
-            <Link
-              href={active === "all" ? "/shop" : `/shop?type=${active}`}
-              className="inline-block border border-glass-border px-7 py-3 rounded-full text-sm font-bold hover:border-lime hover:text-lime transition-colors"
-            >
-              View all products
-            </Link>
           </div>
         )}
       </div>

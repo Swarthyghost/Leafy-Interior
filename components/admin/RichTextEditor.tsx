@@ -53,6 +53,14 @@ export default function RichTextEditor({
     onChange(sanitizeRichText(ref.current.innerHTML));
   }
 
+  // Pasting from a web page or document drags in its own colours (often black on
+  // white), which are unreadable on the dark admin. Paste as plain text instead.
+  function handlePaste(e: React.ClipboardEvent<HTMLDivElement>) {
+    e.preventDefault();
+    document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
+    handleInput();
+  }
+
   function exec(command: string) {
     ref.current?.focus();
     document.execCommand(command);
@@ -89,8 +97,9 @@ export default function RichTextEditor({
         contentEditable
         onInput={handleInput}
         onBlur={handleInput}
+        onPaste={handlePaste}
         suppressContentEditableWarning
-        className="w-full min-h-[110px] px-3 py-2.5 rounded-xl border border-glass-border bg-transparent text-sm outline-none focus:border-lime [&_b]:font-bold [&_strong]:font-bold [&_i]:italic [&_em]:italic [&_u]:underline"
+        className="w-full min-h-[110px] px-3 py-2.5 rounded-xl border border-glass-border bg-transparent text-text text-sm outline-none focus:border-lime [&_*]:text-text! [&_*]:bg-transparent! [&_b]:font-bold [&_strong]:font-bold [&_i]:italic [&_em]:italic [&_u]:underline"
       />
     </div>
   );
